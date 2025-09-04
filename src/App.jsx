@@ -1,25 +1,37 @@
-import { ThemeProvider, useTheme } from "./context/ThemeContext";
-import ThemeToggle from "./components/ThemeToggle";
+import { AuthProvider, useAuth } from "./context/AuthContext";
+import LoginButton from "./components/LoginButton";
+import LogoutButton from "./components/LogoutButton";
 
 function Content() {
-  const { theme } = useTheme();
+  const { isLoggedIn } = useAuth();
+
   return (
     <div className="flex flex-col items-center justify-center min-h-screen 
-                    bg-white text-black dark:bg-gray-900 dark:text-white 
-                    transition-colors duration-500">
-      <h1 className="text-3xl font-bold mb-6">
-        {theme === "light" ? "Light Theme 🌞" : "Dark Theme 🌙"}
-      </h1>
-      <ThemeToggle />
+                    bg-gray-100 dark:bg-gray-900 transition-colors duration-500">
+      {isLoggedIn ? (
+        <div className="text-center space-y-4">
+          <h1 className="text-2xl font-bold text-green-600 dark:text-green-400">
+            ✅ Welcome, You are Logged In!
+          </h1>
+          <LogoutButton />
+        </div>
+      ) : (
+        <div className="text-center space-y-4">
+          <h1 className="text-2xl font-bold text-red-600 dark:text-red-400">
+            ❌ You are Logged Out!
+          </h1>
+          <LoginButton />
+        </div>
+      )}
     </div>
   );
 }
 
 function App() {
   return (
-    <ThemeProvider>
+    <AuthProvider>
       <Content />
-    </ThemeProvider>
+    </AuthProvider>
   );
 }
 
